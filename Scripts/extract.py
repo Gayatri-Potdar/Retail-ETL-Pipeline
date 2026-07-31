@@ -1,0 +1,26 @@
+import pandas as pd
+def extract_data(file_path):
+    df = pd.read_csv(file_path)
+    print("=" * 50)
+    print("Retail ETL - Data Profiling")
+    print("=" * 50)
+    print("**Dataset Overview**\n")
+    print("Rows",df.shape[0])
+    print("Columns",df.shape[1])
+    print("-" * 50)
+    print("**column information**\n")
+    for column in df.columns:
+        print(column)
+    print("-" * 50)
+    print("**Data types**\n")
+    print(df.dtypes)
+    print("-" * 50)
+    print("**Duplicate count**\n")
+    print(df.duplicated().sum())
+    print("-" * 50)
+    print("**Missing values**\n")
+    print(df.isnull().sum())
+    print("-" * 50)
+    print("**Unique Countries**\n")
+    print(df["Country"].value_counts().head(10))
+    return df
